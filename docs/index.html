@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KJV Words Gospels — Rightly Dividing the Word of Truth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0f14;
+      --surface: #18181f;
+      --surface2: #22222c;
+      --text: #e8e8ed;
+      --text-muted: #9898a6;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.15);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.12);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.12);
+      --sidebar-width: 260px;
+      --header-h: 56px;
+      --radius: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ----- Layout ----- */
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ----- Sidebar ----- */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--surface);
+      border-right: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      overflow: hidden;
+    }
+    .sidebar-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      flex-shrink: 0;
+    }
+    .sidebar-header a {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .sidebar-header a:hover { color: var(--accent); }
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0.75rem 0;
+    }
+    .sidebar-nav::-webkit-scrollbar { width: 6px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+    .nav-section {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0.5rem 1.25rem 0.25rem;
+    }
+    .nav-link {
+      display: block;
+      padding: 0.5rem 1.25rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.15s, background 0.15s;
+      border-left: 3px solid transparent;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+    }
+    .nav-link.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* ----- Main ----- */
+    .main {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 2rem 2.5rem 4rem;
+      max-width: 900px;
+    }
+
+    section {
+      scroll-margin-top: 1rem;
+      margin-bottom: 3.5rem;
+    }
+    section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    section h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--text);
+    }
+    section p, section li {
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    section ul { padding-left: 1.25rem; }
+
+    /* ----- Hero ----- */
+    .hero {
+      padding: 2rem 0 2.5rem;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .tagline {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    /* ----- Cards / Features ----- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+      transform: translateY(-2px);
+    }
+    .card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+    .card p { font-size: 0.9rem; margin-bottom: 0; }
+    .card .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+
+    /* ----- Moments list ----- */
+    .moments-list {
+      list-style: none;
+      padding: 0;
+    }
+    .moments-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+    .moments-list .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .moments-list .title { font-weight: 600; color: var(--text); }
+    .moments-list .sub { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ----- Code block ----- */
+    pre {
+      background: var(--surface2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 1rem 0;
+    }
+
+    /* ----- GitHub FAB ----- */
+    .github-fab {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+      transition: background 0.2s, transform 0.2s, color 0.2s;
+      z-index: 200;
+    }
+    .github-fab:hover {
+      background: var(--surface2);
+      transform: scale(1.05);
+      color: var(--text);
+    }
+    .github-fab svg { width: 24px; height: 24px; }
+
+    /* ----- Responsive ----- */
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: 50vh;
+        bottom: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .sidebar-nav { padding-bottom: 1rem; }
+      .main { margin-left: 0; margin-top: 0; padding: 1.5rem 1.25rem 5rem; }
+      .github-fab { right: 1rem; bottom: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="#hero">KJV Words Gospels</a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Page sections">
+        <div class="nav-section">Overview</div>
+        <a class="nav-link" href="#hero">Hero</a>
+        <a class="nav-link" href="#overview">Overview</a>
+        <a class="nav-link" href="#features">Features</a>
+        <div class="nav-section">Content</div>
+        <a class="nav-link" href="#moments">10 Moments</a>
+        <a class="nav-link" href="#talk-track">Talk Track Generator</a>
+        <div class="nav-section">Docs</div>
+        <a class="nav-link" href="#docs">Documentation</a>
+        <a class="nav-link" href="#quick-start">Quick Start</a>
+        <a class="nav-link" href="#tech">Tech Stack</a>
+        <div class="nav-section">Project</div>
+        <a class="nav-link" href="#structure">Project Structure</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section id="hero" class="hero">
+        <h1>Rightly Dividing the Word of Truth</h1>
+        <p class="tagline">A study site focused on 10 moments where Jesus claimed divinity in the KJV. Every verse in full — no redundancy. Audience-tailored talk tracks for sharing the gospel.</p>
+      </section>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>KJV Words Gospels is a Next.js app built around the 10 key moments in the King James Version where Jesus speaks directly about who He is. Each moment groups 2–3 passages; all 29 passages are shown in full exactly once across the site.</p>
+        <p>The <strong>Audience-Tailored Talk Track</strong> generator lets you choose who you're talking to (skeptic, new believer, Bible student) and the situation (evangelism, debate, discipleship). You get a Scripture-centered guide: explanation, steps, application, prayer, and responses to objections.</p>
+      </section>
+
+      <section id="features">
+        <h2>Features &amp; Functions</h2>
+        <div class="card-grid">
+          <div class="card">
+            <span class="badge badge-gold">Content</span>
+            <h4>10 Moments</h4>
+            <p>Each moment groups 2–3 KJV passages where Jesus claims divinity (e.g. &quot;Before Abraham was, I am,&quot; &quot;I and my Father are one&quot;).</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-emerald">Data</span>
+            <h4>29 Unique Passages</h4>
+            <p>Every verse rendered once; no duplicate text, no omissions. Clean, complete KJV.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-accent">Tool</span>
+            <h4>Talk Track Generator</h4>
+            <p>Pick audience, situation, and knowledge level. Get explanation, steps, application, prayer, and objection responses.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-rose">Offline-friendly</span>
+            <h4>Works Without API</h4>
+            <p>If <code>OPENAI_API_KEY</code> isn't set, built-in templates still reference the exact verses on each moment page.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="moments">
+        <h2>The 10 Moments</h2>
+        <p>Each moment title and subtitle. Click through in the app to read full KJV passages and generate talk tracks.</p>
+        <ul class="moments-list">
+          <li><span class="num">1</span><div><span class="title">Before Abraham was, I am.</span><br /><span class="sub">Eternal identity in the &quot;I AM&quot; showdown.</span></div></li>
+          <li><span class="num">2</span><div><span class="title">I and my Father are one.</span><br /><span class="sub">Oneness that the hearers call blasphemy.</span></div></li>
+          <li><span class="num">3</span><div><span class="title">Making himself equal with God.</span><br /><span class="sub">The Son's equality and authority.</span></div></li>
+          <li><span class="num">4</span><div><span class="title">Tell us whether thou be the Christ, the Son of God.</span><br /><span class="sub">Trial testimony that seals the offense.</span></div></li>
+          <li><span class="num">5</span><div><span class="title">Dost thou believe on the Son of God?</span><br /><span class="sub">Revelation received, worship given.</span></div></li>
+          <li><span class="num">6</span><div><span class="title">I am: and ye shall see the Son of man...</span><br /><span class="sub">A public declaration and a sentence of blasphemy.</span></div></li>
+          <li><span class="num">7</span><div><span class="title">I am the bread of life.</span><br /><span class="sub">Identity that &quot;murmurs&quot; cannot stomach.</span></div></li>
+          <li><span class="num">8</span><div><span class="title">He that hath seen me hath seen the Father.</span><br /><span class="sub">The Father and Son dwell together.</span></div></li>
+          <li><span class="num">9</span><div><span class="title">I am the resurrection, and the life.</span><br /><span class="sub">Eternal life claimed in a real miracle.</span></div></li>
+          <li><span class="num">10</span><div><span class="title">If ye believe not that I am he, ye shall die in your sins.</span><br /><span class="sub">Life-or-death stakes in Jesus' &quot;I AM.&quot;</span></div></li>
+        </ul>
+      </section>
+
+      <section id="talk-track">
+        <h2>Talk Track Generator</h2>
+        <p>In the app, open any moment or the home page and use the generator.</p>
+        <ul>
+          <li><strong>Audience:</strong> Orthodox Jewish (skeptic), New believer (Gentile/anyone), Bible student, Debate-ready skeptic.</li>
+          <li><strong>Situation:</strong> Evangelism / witness, Personal doubt / fear, Discussion / Bible study, Debate objections, Discipleship &amp; prayer.</li>
+          <li><strong>Knowledge level:</strong> Beginner, Intermediate, Advanced.</li>
+        </ul>
+        <p>Output includes explanation, step-by-step talk track, application, prayer, and objections &amp; responses — all anchored in the KJV passages for that moment.</p>
+      </section>
+
+      <section id="docs">
+        <h2>Documentation</h2>
+        <ul>
+          <li><a href="QUICKSTART.md" style="color: var(--accent);">Quick Start</a> — Get running in under 5 minutes.</li>
+          <li><a href="MANUAL.md" style="color: var(--accent);">Manual</a> — Full feature and usage guide.</li>
+          <li><a href="TUTORIAL.md" style="color: var(--accent);">Tutorial</a> — Step-by-step walkthrough for study and sharing.</li>
+        </ul>
+      </section>
+
+      <section id="quick-start">
+        <h2>Quick Start</h2>
+        <pre>npm install
+npm run dev</pre>
+        <p>Open <code>http://localhost:3000</code>. Optional: set <code>OPENAI_API_KEY</code> in <code>.env.local</code> for AI-generated talk tracks.</p>
+      </section>
+
+      <section id="tech">
+        <h2>Tech Stack</h2>
+        <p>Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Optional: OpenAI for talk track generation; Zod for validation.</p>
+      </section>
+
+      <section id="structure">
+        <h2>Project Structure</h2>
+        <ul>
+          <li><code>src/app/</code> — Pages: home, <code>/moments</code>, <code>/moments/[slug]</code>, <code>/api/talk-track</code>.</li>
+          <li><code>src/components/</code> — MomentCard, MomentGrid, VersePassage, TalkTrackGenerator.</li>
+          <li><code>src/data/</code> — moments.ts, kjvPassages.ts (all 29 passages and moment taxonomy).</li>
+          <li><code>src/lib/</code> — Talk types, fallback templates, OpenAI integration, KJV normalizer.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <a href="https://github.com/henrynkoh/kjv-words-gospels" class="github-fab" title="View on GitHub" aria-label="View on GitHub" target="_blank" rel="noopener noreferrer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+  </a>
+
+  <script>
+    (function () {
+      var nav = document.querySelector('.sidebar-nav');
+      var links = nav && nav.querySelectorAll('.nav-link');
+      var sections = [];
+      if (links && links.length) {
+        links.forEach(function (link) {
+          var id = link.getAttribute('href');
+          if (id && id.startsWith('#')) {
+            var el = document.querySelector(id);
+            if (el) sections.push({ id: id.slice(1), el: el, link: link });
+          }
+        });
+      }
+
+      function setActive() {
+        var top = window.scrollY + 24;
+        var best = null;
+        sections.forEach(function (s) {
+          var rect = s.el.getBoundingClientRect();
+          var docTop = rect.top + window.scrollY;
+          if (docTop <= top) best = s;
+        });
+        sections.forEach(function (s) {
+          s.link.classList.toggle('active', s === best);
+        });
+      }
+
+      if (sections.length) {
+        window.addEventListener('scroll', setActive, { passive: true });
+        setActive();
+      }
+    })();
+  </script>
+</body>
+</html>
